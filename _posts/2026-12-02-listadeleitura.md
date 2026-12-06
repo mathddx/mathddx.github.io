@@ -556,7 +556,7 @@ Adicione suas anotações sobre este livro aqui.
 ---
 
 ## O Despertar de Tudo: Uma Nova História da Humanidade
-![O Despertar de Tudo](/assets/img/livros/lista/o_despertar.avif){: .w-25 .left .shadow .rounded-10}
+![O Despertar de Tudo](/assets/img/livros/lista/capa_do_livro_o_despertar_de_tudo.avif){: .w-25 .left .shadow .rounded-10}
 
 **Autores:** David Graeber & David Wengrow  
 <span class="badge rounded-pill text-bg-success">Físico</span> <span class="badge rounded-pill text-bg-secondary">Não-Lido</span>
