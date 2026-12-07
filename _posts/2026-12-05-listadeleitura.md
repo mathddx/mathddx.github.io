@@ -1,9 +1,117 @@
 ---
 title: "Lista de leitura"
-date: 2026-12-06
+date: 2026-12-05
 icon: fas fa-book
 tags: [teste, livros]
 ---
+<style>
+  /* Estilização das badges */
+  .badge {
+    display: inline-block;
+    padding: 0.28em 0.75em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border-radius: 50rem;
+    margin-right: 0.35rem;
+    vertical-align: middle;
+  }
+  .text-bg-success {
+    background-color: #198754 !important;
+    color: #ffffff !important;
+  }
+  .text-bg-primary {
+    background-color: #0d6efd !important;
+    color: #ffffff !important;
+  }
+  .text-bg-secondary {
+    background-color: #495057 !important;
+    color: #e9ecef !important;
+  }
+
+  /* Barra de filtros */
+  .filtros-livros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.8rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color, #333);
+  }
+  .btn-filtro {
+    background: transparent;
+    color: var(--text-color, #ccc);
+    border: 1px solid var(--border-color, #444);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .btn-filtro:hover,
+  .btn-filtro.ativo {
+    background-color: #198754;
+    border-color: #198754;
+    color: #ffffff;
+  }
+</style>
+
+<div class="filtros-livros">
+  <button class="btn-filtro ativo" onclick="filtrarLivros('todos', this)">Todos (<span id="count-todos">0</span>)</button>
+  <button class="btn-filtro" onclick="filtrarLivros('fisico', this)">Apenas Físicos (<span id="count-fisico">0</span>)</button>
+  <button class="btn-filtro" onclick="filtrarLivros('lido', this)">Lidos (<span id="count-lido">0</span>)</button>
+  <button class="btn-filtro" onclick="filtrarLivros('nao-lido', this)">Não-Lidos (<span id="count-nao-lido">0</span>)</button>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const content = document.querySelector(".content") || document.querySelector("main");
+    if (!content) return;
+
+    // Agrupa cada <h2> e seus elementos irmãos até o próximo <hr> em blocos virtuais
+    const blocos = [];
+    let atual = null;
+
+    Array.from(content.children).forEach(el => {
+      if (el.tagName === "H2") {
+        atual = { elementos: [el], tags: [] };
+        blocos.push(atual);
+      } else if (atual) {
+        atual.elementos.push(el);
+        const badges = el.querySelectorAll(".badge");
+        badges.forEach(b => atual.tags.push(b.textContent.trim().toLowerCase()));
+        if (el.tagName === "HR") atual = null;
+      }
+    });
+
+    // Atualiza contadores nos botões
+    document.getElementById("count-todos").textContent = blocos.length;
+    document.getElementById("count-fisico").textContent = blocos.filter(b => b.tags.includes("físico")).length;
+    document.getElementById("count-lido").textContent = blocos.filter(b => b.tags.includes("lido")).length;
+    document.getElementById("count-nao-lido").textContent = blocos.filter(b => b.tags.includes("não-lido")).length;
+
+    window.filtrarLivros = (filtro, btn) => {
+      document.querySelectorAll(".btn-filtro").forEach(b => b.classList.remove("ativo"));
+      btn.classList.add("ativo");
+
+      blocos.forEach(bloco => {
+        let mostrar = true;
+        if (filtro === "fisico") mostrar = bloco.tags.includes("físico");
+        if (filtro === "lido") mostrar = bloco.tags.includes("lido");
+        if (filtro === "nao-lido") mostrar = bloco.tags.includes("não-lido");
+
+        bloco.elementos.forEach(el => {
+          el.style.display = mostrar ? "" : "none";
+        });
+      });
+    };
+  });
+</script>
+
+Aqui tô tentando basicamente fazer uma lista mais bonitinha de todos os livros que tenho aqui, junto com uma historinha boba do porquê eu tenho ele, também pra manter o controle!!
+
+
 ## 1984
 ![1984](/assets/img/livros/lista/capa_do_livro_1984.avif){: .w-25 .left .shadow .rounded-10}
 
@@ -334,17 +442,6 @@ Adicione suas anotações sobre este livro aqui.
 
 ---
 
-## Drácula (Edição Medo Clássico)
-![Drácula Medo Clássico](/assets/img/livros/lista/capa_do_livro_dracula_medo_classico.avif){: .w-25 .left .shadow .rounded-10}
-
-**Autor:** Bram Stoker  
-<span class="badge rounded-pill text-bg-success">Físico</span> <span class="badge rounded-pill text-bg-secondary">Não-Lido</span>
-
-Adicione suas anotações sobre este livro aqui.
-<div style="clear: both;"></div>
-
----
-
 ## Duna (Crônicas de Duna #1)
 ![Duna](/assets/img/livros/lista/capa_do_livro_duna_cronicas_de_duna_1.avif){: .w-25 .left .shadow .rounded-10}
 
@@ -588,16 +685,6 @@ Adicione suas anotações sobre este livro aqui.
 
 ---
 
-## The Stranger
-![The Stranger](/assets/img/livros/lista/capa_do_livro_the_stranger.avif){: .w-25 .left .shadow .rounded-10}
-
-**Autor:** Albert Camus  
-<span class="badge rounded-pill text-bg-success">Físico</span> <span class="badge rounded-pill text-bg-secondary">Não-Lido</span>
-
-Adicione suas anotações sobre este livro aqui.
-<div style="clear: both;"></div>
-
----
 
 ## O Fim da Eternidade
 ![O Fim da Eternidade](/assets/img/livros/lista/capa_do_livro_o_fim_da_eternidade.avif){: .w-25 .left .shadow .rounded-10}
@@ -605,7 +692,7 @@ Adicione suas anotações sobre este livro aqui.
 **Autor:** Isaac Asimov  
 <span class="badge rounded-pill text-bg-success">Físico</span> <span class="badge rounded-pill text-bg-secondary">Não-Lido</span>
 
-Adicione suas anotações sobre este livro aqui.
+Asimov sempre é bem legal, tava na clipe, mas no momento não tenho mais! Foi presente para uma luce bem legal
 <div style="clear: both;"></div>
 
 ---
@@ -616,7 +703,6 @@ Adicione suas anotações sobre este livro aqui.
 **Autor:** Arthur C. Clarke  
 <span class="badge rounded-pill text-bg-success">Físico</span> <span class="badge rounded-pill text-bg-secondary">Não-Lido</span>
 
-Adicione suas anotações sobre este livro aqui.
 <div style="clear: both;"></div>
 
 ---
