@@ -1,6 +1,6 @@
 main:
   - title: "Livros 📚 "
-    url: /livros/
+    url: /docs/livros/
   - title: "Posts"
     url: /year-archive/
   - title: "Categorias"
