@@ -1,7 +1,7 @@
 ---
-title:  "Lista de livros "
+title: "Lista de livros"
 layout: "single"
-#permalink: "/livros"
+permalink: /docs/livros/
 icon: fas fa-book
 toc: true
 ---
