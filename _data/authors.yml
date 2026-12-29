@@ -1,10 +1,8 @@
-# /_data/authors.yml
-
 Billy Rick:
-  name        : "Billy Rick"
-  bio         : "What do you want, jewels? I am a very extravagant man."
-  avatar      : "/assets/images/bio-photo-2.jpg"
-  fediverse   : "@billyrick@instance.social"
+  name: "Billy Rick"
+  bio: "What do you want, jewels? I am a very extravagant man."
+  avatar: "/assets/images/bio-photo-2.jpg"
+  fediverse: "@billyrick@instance.social"
   links:
     - label: "Email"
       icon: "fas fa-fw fa-square-envelope"
@@ -17,9 +15,9 @@ Billy Rick:
       url: "https://twitter.com/extravagantman"
 
 Cornelius Fiddlebone:
-  name        : "Cornelius Fiddlebone"
-  bio         : "I ordered what?"
-  avatar      : "/assets/images/bio-photo.jpg"
+  name: "Cornelius Fiddlebone"
+  bio: "I ordered what?"
+  avatar: "/assets/images/bio-photo.jpg"
   links:
     - label: "Email"
       icon: "fas fa-fw fa-square-envelope"
@@ -27,3 +25,25 @@ Cornelius Fiddlebone:
     - label: "Twitter"
       icon: "fab fa-fw fa-square-x-twitter"
       url: "https://twitter.com/rhymeswithsackit"
+
+nandinho:
+  name: "Luiz 'Nandinho' Eduardo"
+  bio: "Educaor e fã da banda calcinha preta. schizonando"
+  avatar: "/assets/img/icons/profiles/nandinho.jpg"
+  links:
+    - label: "Email"
+      icon: "fas fa-fw fa-square-envelope"
+      url: "luiz.eduardo.rodrigues.04@gmail.com"
+
+cosmo:
+  name: "Leanderson 'Cosmo' Henrique"
+  bio: "I ordered what?"
+  avatar: "/assets/img/icons/profiles/cosmo.jpg"
+  links:
+    - label: "Email"
+      icon: "fas fa-fw fa-square-envelope"
+      url: "luiz.eduardo.rodrigues.04@gmail.com"
+math:
+    name: "Matheus 'Eu' Santos"
+    bio:  "Você sabe quem é"
+    avatar: "/assets/img/icons/profiles/math.jpg"

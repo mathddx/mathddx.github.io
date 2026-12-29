@@ -7,3 +7,124 @@ search: false
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
+
+.author__gif {
+    margin: 0.75rem 0;
+
+    img {
+        max-width: 140px; // ajuste como preferir
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+}
+
+.author__audio audio {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 0.4rem;
+}
+
+.lista-destaques__item {
+    display: flex;
+    align-items: flex-start; // alinha título e foto pelo topo (ou use center)
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08); // linha divisória opcional
+}
+
+.lista-destaques__texto {
+    flex: 1;
+
+    .archive__item-title {
+        margin: 0 0 0.4rem 0; // tira a margem que entortava o título
+        line-height: 1.2;
+    }
+
+    .archive__item-excerpt {
+        margin: 0;
+    }
+}
+
+.lista-destaques__thumb {
+    flex-shrink: 0;
+    width: 140px;
+
+    img {
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+        display: block;
+    }
+}
+
+.sidebar__right {
+    position: relative;
+}
+
+.sidebar-media-header {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    z-index: 2;
+}
+
+.sidebar-media-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: $border-radius;
+    padding: 0.25rem;
+    color: $muted-text-color;
+    cursor: pointer;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+        color: $text-color;
+        background-color: mix(#fff, $background-color, 8%);
+        border-color: $border-color;
+        outline: none;
+    }
+
+    &[aria-expanded="false"] {
+        color: $link-color;
+        border-color: rgba($link-color, 0.35);
+    }
+
+    svg circle:last-child {
+        fill: $background-color;
+    }
+}
+
+.sidebar .author__avatar {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+
+    a {
+        display: flex;
+        justify-content: center;
+    }
+
+    img.u-photo,
+    img {
+        width: 140px;          // tamanho fixo da foto
+        height: 140px;         // igual à largura para manter círculo perfeito
+        max-width: none;       // evita que regras globais achatem/limitem
+        object-fit: cover;     // corta o excesso sem distorcer/achatar
+        object-position: center top; // prioriza o rosto/topo se cortar
+        border-radius: 50%;    // deixa circular
+        display: block;
+    }
+}

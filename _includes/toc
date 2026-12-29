@@ -3,6 +3,19 @@
 <nav class="toc" markdown="1">
 <header><h4 class="nav__title"><i class="fas fa-{{ include.icon | default: 'file-alt' }}"></i> {{ include.title | default: site.data.ui-text[locale].toc_label }}</h4></header>
 *  Auto generated table of contents
+  <!-- Aqui que está o gif -->
+
+  <div class="author__gif">
+    <img src="{{ '/assets/img/gif/wooper-bounce.gif' | relative_url }}" alt="Description of GIF">
+  </div>
+
+
+  <!-- audio? -->
+  <audio controls preload="metadata">
+  <source src="/assets/audio/cantina.mp3" type="audio/mpeg" />
+  Seu navegador não suporta áudio HTML5.
+  <a href="/assets/audio/faixa.mp3" download>Baixar MP3</a>
+</audio>
 {:toc .toc__menu}
 </nav>
 </aside>

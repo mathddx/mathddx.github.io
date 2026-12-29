@@ -2,3 +2,7 @@
 layout: home
 author_profile: true
 ---
+{% assign posts_home = site.posts | where: "destaque", true %}
+{% for post in posts_home %}
+  {% include archive-single.html %}
+{% endfor %}

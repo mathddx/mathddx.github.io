@@ -1,16 +1,16 @@
 main:
-  - title: "🔌Quick-Start Guide"
+  - title: "Livros 📚 "
     url: /docs/livros/
   - title: "Posts"
     url: /year-archive/
-  - title: "Categories"
+  - title: "Categorias"
     url: /categories/
   - title: "Tags"
     url: /tags/
-  - title: "Pages"
+  - title: "Páginas"
     url: /page-archive/
-  - title: "Collections"
+  - title: "Coleções"
     url: /collection-archive/
-  - title: "External Link"
-    url: https://google.com
-    target: _blank
+
+direita:
+  - title: "Carinha👇"

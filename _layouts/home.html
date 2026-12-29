@@ -1,21 +1,28 @@
 ---
 layout: archive
+author_profile: true
 ---
-{%- assign locale = page.locale | default: layout.locale | default: site.locale %}
+{% assign posts_home = site.posts | where: "destaque", true %}
+<div class="lista-destaques">
+  {% for post in posts_home %}
+    <article class="lista-destaques__item">
+      <div class="lista-destaques__texto">
+        <h2 class="archive__item-title">
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </h2>
+        {% assign resumo = post.excerpt | default: post.content | strip_html | strip_newlines | truncate: 160 %}
+        {% if resumo != "" %}
+          <p class="archive__item-excerpt">{{ resumo }}</p>
+        {% endif %}
+      </div>
 
-{{ content }}
-
-<h3 class="archive__subtitle">{{ site.data.ui-text[locale].recent_posts | default: "Recent Posts" }}</h3>
-
-{% if paginator %}
-  {% assign posts = paginator.posts %}
-{% else %}
-  {% assign posts = site.posts %}
-{% endif %}
-
-{% assign entries_layout = page.entries_layout | default: 'list' %}
-<div class="entries-{{ entries_layout }}">
-  {% include documents-collection.html locale=locale entries=posts type=entries_layout %}
+      {% if post.header.teaser %}
+        <div class="lista-destaques__thumb">
+          <a href="{{ post.url | relative_url }}">
+            <img src="{{ post.header.teaser | relative_url }}" alt="{{ post.title }}">
+          </a>
+        </div>
+      {% endif %}
+    </article>
+  {% endfor %}
 </div>
-
-{% include paginator.html locale=locale %}

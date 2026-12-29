@@ -41,14 +41,83 @@ layout: default
       {% endunless %}
 
       <section class="page__content e-content" itemprop="text">
-        {% if page.toc %}
-          <aside class="sidebar__right {% if page.toc_sticky %}sticky{% endif %}">
-            <nav class="toc" aria-label="Table of contents">
-              <header><h4 class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }}"></i> {{ page.toc_label | default: site.data.ui-text[locale].toc_label | default: "On this page" }}</h4></header>
-              {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
-            </nav>
-          </aside>
-        {% endif %}
+<aside class="sidebar__right sticky">
+  {% include nav_list nav="direita" %}
+
+  <div class="sidebar-media-header">
+    <button type="button"
+            class="sidebar-media-toggle"
+            title="Ocultar GIF / Áudio"
+            aria-label="Ocultar GIF e Áudio"
+            aria-expanded="true"
+            data-sidebar-toggle>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="sidebar-media-box" data-sidebar-box>
+    <!-- Aqui que está o gif -->
+    <div class="author__gif">
+      <img src="{{ '/assets/img/gif/wooper-bounce.gif' | relative_url }}" alt="Description of GIF">
+    </div>
+
+    <!-- audio -->
+    <div class="author__audio">
+      <audio controls preload="metadata">
+        <source src="{{ '/assets/audio/cantina.mp3' | relative_url }}" type="audio/mpeg">
+        <a href="{{ '/assets/audio/cantina.mp3' | relative_url }}" download>Baixar MP3</a>
+      </audio>
+    </div>
+  </div>
+
+  {% if page.toc %}
+    <nav class="toc" aria-label="Table of contents">
+      <header><h4 class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }}"></i> {{ page.toc_label | default: site.data.ui-text[locale].toc_label | default: "On this page" }}</h4></header>
+      {% include toc.html sanitize=true html=content h_min=1 h_max=6 class="toc__menu" skip_no_ids=true %}
+    </nav>
+  {% endif %}
+</aside>
+
+<script>
+  (function () {
+    function bindSidebarMediaToggles() {
+      var buttons = document.querySelectorAll("[data-sidebar-toggle]");
+      buttons.forEach(function (btn) {
+        if (btn.dataset.sidebarBound === "1") return;
+        btn.dataset.sidebarBound = "1";
+
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          var aside = btn.closest(".sidebar__right");
+          var box = aside ? aside.querySelector("[data-sidebar-box]") : null;
+          if (!box) return;
+
+          var vaiOcultar = !box.hidden && !box.classList.contains("is-hidden");
+          box.hidden = vaiOcultar;
+          box.classList.toggle("is-hidden", vaiOcultar);
+          box.style.setProperty("display", vaiOcultar ? "none" : "", "important");
+
+          btn.setAttribute("aria-expanded", String(!vaiOcultar));
+          btn.setAttribute("aria-label", vaiOcultar ? "Mostrar GIF e Áudio" : "Ocultar GIF e Áudio");
+          btn.title = vaiOcultar ? "Mostrar GIF / Áudio" : "Ocultar GIF / Áudio";
+
+          var audio = box.querySelector("audio");
+          if (vaiOcultar && audio) audio.pause();
+        });
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bindSidebarMediaToggles);
+    } else {
+      bindSidebarMediaToggles();
+    }
+  })();
+</script>
         {{ content }}
         {% if page.link %}<div><a href="{{ page.link }}" class="btn btn--primary">{{ site.data.ui-text[locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>
